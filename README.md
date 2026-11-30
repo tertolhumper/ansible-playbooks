@@ -11,13 +11,14 @@ Ansible playbooks for Sentinel NSM Kubernetes cluster bootstrap and infrastructu
 
 ## Structure
 
-    ansible-playbooks/
+    ansible-proxmox/
     ├── ansible.cfg
     ├── inventory.ini
-    ├── agent
     ├── files/
-    ├── helm/
     ├── manifests/
+    │   ├── lemp/
+    │   └── monitoring/
+    ├── notes/
     ├── playbooks/
     └── *.yml
 
@@ -38,6 +39,8 @@ Ansible playbooks for Sentinel NSM Kubernetes cluster bootstrap and infrastructu
 | k8s-install.yml | Install containerd, kubeadm, kubelet, kubectl |
 | kubeadm-init.yml | Initialize control plane via kubeadm |
 | kubeadm-join-control.yml | Join additional control plane nodes |
+| kubeadm-join-workers.yml | Join worker nodes |
+| kubeadm-join-storage.yml | Join storage node |
 | haproxy.yml | HAProxy load balancer setup |
 | keepalived.yml | Keepalived VIP for API server HA |
 | nfs-server.yml | NFS server setup on storage node |
@@ -81,6 +84,6 @@ Ansible playbooks for Sentinel NSM Kubernetes cluster bootstrap and infrastructu
 ## Notes
 
 - inventory.ini contains internal cluster IPs — update for your environment
-- vault-keys.yml is Ansible Vault encrypted — safe to commit
+- vault-keys.yml is gitignored and must never be committed — stored on Proxmox only
 - helm-lemp.yml contains placeholder passwords — update before running
 - etcd backups stored on Proxmox at /mnt/backup/etcd, 7-day retention
